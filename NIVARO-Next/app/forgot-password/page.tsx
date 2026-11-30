@@ -1,0 +1,1 @@
+import {AuthShell} from '@/components/layout';import {ForgotForm} from '@/components/forms';export default function Page(){return <div className="container page"><AuthShell title="Reset your password" description="We'll help you regain access to your account."><ForgotForm/></AuthShell></div>}

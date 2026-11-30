@@ -1,0 +1,1 @@
+import Link from 'next/link';export default function NotFound(){return <div className="container page"><div className="empty"><h1>Page not found</h1><p>The page you are looking for may have moved.</p><Link href="/" className="button primary">Back to home</Link></div></div>}

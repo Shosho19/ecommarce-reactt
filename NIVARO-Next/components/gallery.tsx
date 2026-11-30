@@ -1,0 +1,2 @@
+'use client';import {useState} from 'react';import Photo from './photo';
+export default function Gallery({images,title}:{images:string[];title:string}){const [active,setActive]=useState(0);return <div><div className="detail-image"><Photo key={images[active]} src={images[active]} alt={title} priority/></div><div className="thumbnails">{images.map((src,i)=><button key={`${src}-${i}`} aria-label={`Show product image ${i+1}`} aria-pressed={active===i} onClick={()=>setActive(i)}><Photo src={src} alt=""/></button>)}</div></div>}

@@ -1,0 +1,1 @@
+import {AuthShell} from '@/components/layout';import {RegisterForm} from '@/components/forms';export default function Page(){return <div className="container page"><AuthShell title="Create your account" description="Save your favorites and manage orders."><RegisterForm/></AuthShell></div>}

@@ -1,0 +1,1 @@
+import {requireSession} from '@/lib/store';import {AccountLinks,PageHeading} from '@/components/layout';export default async function Account(){const s=await requireSession('/account');return <div className="container page"><PageHeading title="My account" description={`Welcome, ${s.name}.`}/><AccountLinks/></div>}

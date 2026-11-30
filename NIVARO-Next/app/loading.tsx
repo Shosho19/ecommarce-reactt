@@ -1,0 +1,1 @@
+export default function Loading(){return <div className="container page" role="status" aria-live="polite"><h1>Loading…</h1><div className="skeleton-grid">{[1,2,3,4].map(i=><div className="skeleton" key={i}/>)}</div></div>}

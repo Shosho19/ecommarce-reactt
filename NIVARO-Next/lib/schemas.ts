@@ -1,0 +1,15 @@
+import { z } from 'zod';
+const email=z.string().trim().email('Enter a valid email address');
+const password=z.string().min(6,'Use at least 6 characters').max(128,'Password is too long');
+const phone=z.string().trim().regex(/^01[0125]\d{8}$/,'Enter an Egyptian mobile number (11 digits)');
+export const loginSchema=z.object({email,password});
+export const registerSchema=z.object({name:z.string().trim().min(3,'Enter at least 3 characters').max(80),email,phone,password,rePassword:password}).refine(v=>v.password===v.rePassword,{path:['rePassword'],message:'Passwords must match'});
+export const forgotSchema=z.object({email});
+export const codeSchema=z.object({resetCode:z.string().regex(/^\d{6}$/,'Enter the six-digit code')});
+export const resetSchema=z.object({email,newPassword:password,confirmPassword:password}).refine(v=>v.newPassword===v.confirmPassword,{path:['confirmPassword'],message:'Passwords must match'});
+export const changeSchema=z.object({currentPassword:password,password,rePassword:password}).refine(v=>v.password===v.rePassword,{path:['rePassword'],message:'Passwords must match'});
+export const shippingSchema=z.object({details:z.string().trim().min(8,'Enter a complete street address').max(300),city:z.string().trim().min(2,'Enter your city').max(80),phone});
+export const idSchema=z.string().regex(/^[a-f\d]{24}$/i,'Invalid item identifier');
+export const countSchema=z.number().int().min(1).max(99);
+export const searchSchema=z.object({q:z.string().trim().max(150,'Search is too long')});
+export const filterSchema=z.object({q:z.string().trim().max(150),category:z.string().refine(v=>!v||idSchema.safeParse(v).success,'Invalid category'),sort:z.enum(['','price-asc','price-desc','rating']),max:z.string().refine(v=>!v||(/^\d+(\.\d{1,2})?$/.test(v)&&Number(v)>=0),'Enter a valid price'),deal:z.boolean()});

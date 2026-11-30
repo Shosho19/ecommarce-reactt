@@ -1,0 +1,26 @@
+name: Verify NIVARO
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: ci-only-test-secret-not-for-production-2026
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run test:source
+      - run: npm run test:contracts
+      - run: npm run verify
+      - name: Start and smoke test
+        run: |
+          npm run start > /tmp/nivaro.log 2>&1 &
+          for i in $(seq 1 45); do
+            if curl -fsS http://localhost:3000/api/auth/providers >/dev/null; then break; fi
+            sleep 2
+          done
+          npm run test:smoke || { cat /tmp/nivaro.log; exit 1; }
